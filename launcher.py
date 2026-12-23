@@ -5,9 +5,10 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+import unicodedata
 from datetime import datetime, timedelta
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 MAX_TITLE_CHARS = 40
 MAX_MINUTES = 24 * 60
 DURATION_RE = re.compile(r"^\s*(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?\s*$", re.I)
@@ -22,12 +23,16 @@ def color(code: str, text: str) -> str:
     return f"\033[{code}m{text}\033[0m" if sys.stdout.isatty() else text
 
 
+def display_width(text: str) -> int:
+    return sum(0 if unicodedata.combining(char) else 2 if unicodedata.east_asian_width(char) in {"W", "F"} else 1 for char in text)
+
+
 def panel(title: str, lines: list[str], width: int = 58) -> None:
     print(color("38;5;75", "╭" + "─" * (width - 2) + "╮"))
-    print(color("38;5;75", "│") + " " + color("1;97", title) + " " * max(0, width - len(title) - 4) + color("38;5;75", "│"))
+    print(color("38;5;75", "│") + " " + color("1;97", title) + " " * max(0, width - display_width(title) - 3) + color("38;5;75", "│"))
     print(color("38;5;75", "├" + "─" * (width - 2) + "┤"))
     for line in lines:
-        plain_len = len(re.sub(r"\x1b\[[0-9;]*m", "", line))
+        plain_len = display_width(re.sub(r"\x1b\[[0-9;]*m", "", line))
         print(color("38;5;75", "│") + " " + line + " " * max(0, width - plain_len - 3) + color("38;5;75", "│"))
     print(color("38;5;75", "╰" + "─" * (width - 2) + "╯"))
 

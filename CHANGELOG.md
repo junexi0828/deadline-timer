@@ -1,3 +1,7 @@
+# Deadline Timer 1.0.5
+
+- Keep the prompt frame aligned with Korean and other wide characters.
+
 # Deadline Timer 1.0.4
 
 - Align the CLI and package version with the release.
