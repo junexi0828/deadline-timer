@@ -1,8 +1,15 @@
+# Deadline Timer 1.0.7
+
+- Add Korean and English startup language selection.
+- Enable Unicode-aware line editing on macOS and handle Ctrl+C cleanly.
+- Improve the macOS setup helper and include it in releases.
+
 # Deadline Timer 1.0.6
 
 - Translate the setup screen into Korean and add Korean product branding.
 - Add a product logo and platform icons to standalone builds.
 - Add product and version metadata to Windows executables.
+- Add a macOS setup helper with a consent prompt and Korean launch guidance.
 
 # Deadline Timer 1.0.5
 

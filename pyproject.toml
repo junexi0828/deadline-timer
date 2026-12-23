@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "deadline-timer"
-version = "1.0.6"
+version = "1.0.7"
 description = "마감까지, 차분하게. A focused terminal deadline timer"
 readme = "README.md"
 license = "GPL-3.0-only"

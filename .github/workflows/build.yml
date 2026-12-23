@@ -68,6 +68,13 @@ jobs:
             esac
             cp "$binary" "release-assets/${artifact_name}${extension}"
           done
+          cp install-macos.command release-assets/deadline-timer-macos-install.command
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" release-assets/deadline-timer-* --generate-notes
+        run: |
+          assets=()
+          for candidate in release-assets/deadline-timer-*; do
+            [ -f "$candidate" ] || continue
+            assets+=("$candidate")
+          done
+          gh release create "$GITHUB_REF_NAME" "${assets[@]}" --generate-notes
