@@ -2,6 +2,10 @@
 
 A quiet, polished countdown for focused work. Enter a title and a duration, then get a large terminal timer. No account, network, or configuration file.
 
+## Download
+
+Get the ready-to-run build for your system from [Releases](https://github.com/junexi0828/deadline-timer/releases/latest). Choose the matching Windows, macOS, or Linux file.
+
 ## Run from source
 
 Requires Python 3.10+.
