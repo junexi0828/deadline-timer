@@ -56,6 +56,18 @@ jobs:
         with:
           pattern: deadline-timer-*
           path: release-assets
+      - name: Name release assets by platform
+        run: |
+          for artifact_dir in release-assets/deadline-timer-*; do
+            artifact_name="$(basename "$artifact_dir")"
+            binary="$(find "$artifact_dir" -maxdepth 1 -type f -print -quit)"
+            [ -n "$binary" ] || continue
+            extension=""
+            case "$artifact_name" in
+              *windows*) extension=".exe" ;;
+            esac
+            cp "$binary" "release-assets/${artifact_name}${extension}"
+          done
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" release-assets/*/* --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" release-assets/deadline-timer-* --generate-notes
