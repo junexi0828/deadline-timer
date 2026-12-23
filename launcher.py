@@ -7,7 +7,7 @@ import subprocess
 import sys
 from datetime import datetime, timedelta
 
-VERSION = "1.0.0"
+VERSION = "1.0.4"
 MAX_TITLE_CHARS = 40
 MAX_MINUTES = 24 * 60
 DURATION_RE = re.compile(r"^\s*(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?\s*$", re.I)

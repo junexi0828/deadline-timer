@@ -1,3 +1,8 @@
+# Deadline Timer 1.0.4
+
+- Align the CLI and package version with the release.
+- Fix automatic release publishing.
+
 # Deadline Timer 1.0.1
 
 - Fix cross-platform package discovery for standalone builds.
