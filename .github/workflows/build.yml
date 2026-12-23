@@ -1,0 +1,44 @@
+name: Build portable binaries
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-26
+            artifact: deadline-timer-macos-arm64
+            file: dist/deadline-timer
+          - os: macos-26-intel
+            artifact: deadline-timer-macos-x64
+            file: dist/deadline-timer
+          - os: windows-latest
+            artifact: deadline-timer-windows-x64
+            file: dist/deadline-timer.exe
+          - os: ubuntu-latest
+            artifact: deadline-timer-linux-x64
+            file: dist/deadline-timer
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e . pyinstaller
+      - if: runner.os == 'Windows'
+        run: python -m PyInstaller --clean --noconfirm --onefile --console --name deadline-timer launcher.py
+      - if: runner.os != 'Windows'
+        run: ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.file }}
+          if-no-files-found: error
