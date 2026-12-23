@@ -8,7 +8,7 @@ import sys
 import unicodedata
 from datetime import datetime, timedelta
 
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 MAX_TITLE_CHARS = 40
 MAX_MINUTES = 24 * 60
 DURATION_RE = re.compile(r"^\s*(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?\s*$", re.I)
@@ -65,21 +65,21 @@ def main() -> int:
     while True:
         clear()
         print()
-        panel("DEADLINE TIMER", [
-            color("38;5;245", "A focused countdown for your next deadline."),
+        panel("◷  마감 타이머 · DEADLINE TIMER", [
+            color("38;5;245", "마감까지, 차분하게."),
             "",
-            color("38;5;110", "01") + "  Add a short title",
-            color("38;5;110", "02") + "  Set a duration from 1 minute to 24 hours",
-            color("38;5;110", "03") + "  Start the countdown",
+            color("38;5;110", "01") + "  타이머 이름을 입력합니다",
+            color("38;5;110", "02") + "  1분부터 24시간까지 설정합니다",
+            color("38;5;110", "03") + "  카운트다운을 시작합니다",
         ])
         print()
         try:
-            title = ask("TITLE · max 40 characters")
+            title = ask("제목 · 최대 40자")
             if not title:
                 raise ValueError("제목을 입력해주세요.")
             if len(title) > MAX_TITLE_CHARS:
                 raise ValueError(f"제목은 {MAX_TITLE_CHARS}자 이하여야 합니다. 현재 {len(title)}자입니다.")
-            duration = ask("DURATION · e.g. 90m, 2h, 1h 30m")
+            duration = ask("시간 · 예: 90m, 2h, 1h 30m")
             minutes = parse_duration(duration)
         except EOFError:
             print("\n입력이 종료되어 타이머를 시작하지 않았습니다.")
@@ -92,12 +92,12 @@ def main() -> int:
 
     deadline = (datetime.now().astimezone() + timedelta(minutes=minutes)).strftime("%Y-%m-%d %H:%M %z")
     print()
-    panel("READY", [
+    panel("타이머 시작", [
         f"제목       {color('1;97', title)}",
         f"남은 시간   {color('1;97', duration)}",
         f"종료 예정   {deadline}",
         "",
-        color("38;5;245", "Q를 누르면 언제든 종료할 수 있습니다."),
+        color("38;5;245", "q를 누르면 언제든 종료할 수 있습니다."),
     ])
     print()
 

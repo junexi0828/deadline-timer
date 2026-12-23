@@ -2,6 +2,8 @@
 
 # Deadline Timer
 
+<img src="assets/deadline-timer.svg" alt="Deadline Timer 로고" width="96">
+
 **마감까지, 차분하게.**<br>
 A focused countdown for your next deadline.
 
@@ -67,7 +69,7 @@ macOS · Linux:
 Windows PowerShell:
 
 ```powershell
-python -m PyInstaller --clean --noconfirm --onefile --console --name deadline-timer launcher.py
+python -m PyInstaller --clean --noconfirm --onefile --console --icon assets/deadline-timer.ico --version-file assets/windows-version.txt --name deadline-timer launcher.py
 ```
 
 빌드 결과는 `dist/`에 생성됩니다.
@@ -88,7 +90,7 @@ Download the file for your platform from [the latest release](https://github.com
 | macOS Intel | `deadline-timer-macos-x64` |
 | Linux x64 | `deadline-timer-linux-x64` |
 
-Enter a title and duration. Use `90m`, `2h`, or `1h 30m`; the supported range is 1 minute to 24 hours. Press `q` to quit the countdown.
+The setup prompts are in Korean. Enter a title and duration. Use `90m`, `2h`, or `1h 30m`; the supported range is 1 minute to 24 hours. Press `q` to quit the countdown.
 
 ## Run from source
 
@@ -127,7 +129,7 @@ macOS · Linux:
 Windows PowerShell:
 
 ```powershell
-python -m PyInstaller --clean --noconfirm --onefile --console --name deadline-timer launcher.py
+python -m PyInstaller --clean --noconfirm --onefile --console --icon assets/deadline-timer.ico --version-file assets/windows-version.txt --name deadline-timer launcher.py
 ```
 
 The executable is created in `dist/`.

@@ -8,4 +8,9 @@ elif [ -x .venv/Scripts/python.exe ]; then
 else
   PYTHON=${PYTHON:-python3}
 fi
-"$PYTHON" -m PyInstaller --clean --noconfirm --onefile --console --name deadline-timer launcher.py
+ICON_ARGS=
+case "$(uname -s)" in
+  Darwin) ICON_ARGS="--icon assets/deadline-timer.icns" ;;
+  Linux) ICON_ARGS="--icon assets/deadline-timer.png" ;;
+esac
+"$PYTHON" -m PyInstaller --clean --noconfirm --onefile --console --name deadline-timer $ICON_ARGS launcher.py

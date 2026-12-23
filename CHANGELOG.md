@@ -1,3 +1,9 @@
+# Deadline Timer 1.0.6
+
+- Translate the setup screen into Korean and add Korean product branding.
+- Add a product logo and platform icons to standalone builds.
+- Add product and version metadata to Windows executables.
+
 # Deadline Timer 1.0.5
 
 - Keep the prompt frame aligned with Korean and other wide characters.
