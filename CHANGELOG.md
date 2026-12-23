@@ -1,3 +1,7 @@
+# Deadline Timer 1.0.1
+
+- Fix cross-platform package discovery for standalone builds.
+
 # 2.0.1
 
 2026-11-07
